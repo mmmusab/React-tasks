@@ -1,17 +1,14 @@
-// src/App.jsx
 import React, { useState, useEffect } from "react";
 
 function App() {
-  const [task, setTask] = useState("");        // input value
-  const [todos, setTodos] = useState([]);      // todo list
+  const [task, setTask] = useState("");        
+  const [todos, setTodos] = useState([]);      
 
-  // Load saved todos when app starts
   useEffect(() => {
     const savedTodos = JSON.parse(localStorage.getItem("todos"));
     if (savedTodos) setTodos(savedTodos);
   }, []);
 
-  // Save todos every time they change
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
@@ -28,7 +25,7 @@ function App() {
 
   return (
     <div style={{ textAlign: "center", marginTop: "50px" }}>
-      <h1>📝 TODO App</h1>
+      <h1>TODO App</h1>
       <input
         type="text"
         value={task}
